@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Delia Putri ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    overflow:hidden;
+    background:linear-gradient(135deg,#ff4e8a,#ff8ec7,#ffd6e7);
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:Arial, sans-serif;
+}
+
+#container{
+    position:relative;
+    width:700px;
+    height:700px;
+    animation:putar 18s linear infinite;
+}
+
+.item{
+    position:absolute;
+    color:white;
+    font-size:24px;
+    font-weight:bold;
+    text-shadow:0 0 10px red,
+                 0 0 20px hotpink,
+                 0 0 35px white;
+    user-select:none;
+}
+
+.center-heart{
+    position:absolute;
+    left:50%;
+    top:50%;
+    transform:translate(-50%,-50%);
+    font-size:120px;
+    animation:beat .8s infinite alternate;
+    filter:drop-shadow(0 0 20px red);
+}
+
+@keyframes beat{
+    from{
+        transform:translate(-50%,-50%) scale(1);
+    }
+    to{
+        transform:translate(-50%,-50%) scale(1.2);
+    }
+}
+
+@keyframes putar{
+    from{
+        transform:rotate(0deg);
+    }
+    to{
+        transform:rotate(360deg);
+    }
+}
+</style>
+
+</head>
+<body>
+
+<div id="container">
+    <div class="center-heart">❤️</div>
+</div>
+
+<script>
+
+const container = document.getElementById("container");
+
+const text = "❤️ Delia Putri ❤️ ";
+const total = 80;
+
+for(let i=0;i<total;i++){
+
+    const span=document.createElement("span");
+    span.className="item";
+    span.innerHTML=text;
+
+    const t=Math.PI*2*i/total;
+
+    // Rumus LOVE
+    const x=16*Math.pow(Math.sin(t),3);
+
+    const y=13*Math.cos(t)
+           -5*Math.cos(2*t)
+           -2*Math.cos(3*t)
+           -Math.cos(4*t);
+
+    const scale=18;
+
+    span.style.left=(350+x*scale)+"px";
+    span.style.top=(320-y*scale)+"px";
+
+    container.appendChild(span);
+
+}
+
+</script>
+
+</body>
+</html>
